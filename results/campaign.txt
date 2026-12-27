@@ -1,0 +1,73 @@
+
+bare (none): cpu load 38.0%, 12000 injections in 90.6 s
+  target       bits    masked recovered  deviated      lost      latency
+  ram        131072    90.00%     0.00%     9.92%     0.08%     11667 us
+  regfile       992    94.45%     0.65%     1.70%     3.20%    150012 us
+  pipeline      435    86.60%     0.40%     4.50%     8.50%     13737 us
+  csr           415    85.05%     0.80%     0.30%    13.85%      4611 us
+  pc             30    71.95%     2.20%     3.05%    22.80%      1902 us
+  devices       160    36.65%     0.00%    39.50%    23.85%         0 us
+  critical bits: loss 276 +/- 57, silent corruption 13145 +/- 219 (of 133104)
+
+watchdog (wdt): cpu load 38.0%, 12000 injections in 136.8 s
+  target       bits    masked recovered  deviated      lost      latency
+  ram        131072    90.00%     0.08%     9.92%     0.00%     11667 us
+  regfile       992    94.45%     3.85%     1.70%     0.00%    140449 us
+  pipeline      435    86.60%     8.85%     4.50%     0.05%     14729 us
+  csr           415    85.05%    14.65%     0.30%     0.00%      5677 us
+  pc             30    71.95%    25.00%     3.00%     0.05%      2331 us
+  devices       160    33.60%    30.50%    35.90%     0.00%     54259 us
+  critical bits: loss 0 +/- 14, silent corruption 13097 +/- 219 (of 133104)
+
+isolated (wdt+isolate): cpu load 39.7%, 12000 injections in 86.3 s
+  target       bits    masked recovered  deviated      lost      latency
+  ram        131072    89.97%     0.09%     9.94%     0.00%     14632 us
+  regfile       992    94.00%     3.30%     2.70%     0.00%      4693 us
+  pipeline      435    86.20%     8.85%     4.95%     0.00%      5697 us
+  csr           415    79.60%    20.10%     0.30%     0.00%      4118 us
+  pc             30    71.35%    26.00%     2.65%     0.00%       877 us
+  devices       160    33.50%    30.50%    36.00%     0.00%     54259 us
+  critical bits: loss 0 +/- 14, silent corruption 13140 +/- 219 (of 133104)
+
+ecc (ecc+wdt+isolate): cpu load 41.7%, 14000 injections in 71.7 s
+  target       bits    masked recovered  deviated      lost      latency
+  ram        131072     4.00%    96.00%     0.00%     0.00%    504960 us
+  ecc-bits    28672     4.35%    95.65%     0.00%     0.00%    483623 us
+  regfile       992    93.90%     3.75%     2.35%     0.00%      4269 us
+  pipeline      435    87.30%     8.15%     4.55%     0.00%      5394 us
+  csr           415    79.25%    20.40%     0.35%     0.00%      3844 us
+  pc             30    70.00%    26.85%     3.15%     0.00%       658 us
+  devices       160    34.10%    30.50%    35.40%     0.00%     54262 us
+  critical bits: loss 0 +/- 129, silent corruption 102 +/- 129 (of 161776)
+
+shadow (wdt+isolate+shadow): cpu load 74.9%, 12000 injections in 243.2 s
+  target       bits    masked recovered  deviated      lost      latency
+  ram        131072    89.54%     0.39%    10.06%     0.00%     11002 us
+  regfile       992    70.30%    29.60%     0.10%     0.00%      5191 us
+  pipeline      435    76.60%    22.85%     0.55%     0.00%      4678 us
+  csr           415    73.35%    26.55%     0.10%     0.00%      3394 us
+  pc             30    37.00%    58.50%     4.50%     0.00%       799 us
+  devices       160    41.90%    29.95%    28.15%     0.00%     54237 us
+  critical bits: loss 0 +/- 16, silent corruption 13242 +/- 295 (of 133104)
+
+hardened (ecc+wdt+isolate+shadow): cpu load 77.3%, 14000 injections in 217.4 s
+  target       bits    masked recovered  deviated      lost      latency
+  ram        131072     4.60%    95.40%     0.00%     0.00%    500168 us
+  ecc-bits    28672     4.75%    95.25%     0.00%     0.00%    477554 us
+  regfile       992    69.10%    30.90%     0.00%     0.00%      4944 us
+  pipeline      435    77.10%    22.25%     0.65%     0.00%      4873 us
+  csr           415    73.00%    26.90%     0.10%     0.00%      3461 us
+  pc             30    34.50%    60.40%     5.10%     0.00%       771 us
+  devices       160    41.95%    29.95%    28.10%     0.00%     54240 us
+  critical bits: loss 0 +/- 129, silent corruption 50 +/- 129 (of 161776)
+
+lockstep (ecc+wdt+isolate+lockstep): cpu load 41.7%, 14000 injections in 375.1 s
+  target       bits    masked recovered  deviated      lost      latency
+  ram        131072     4.00%    96.00%     0.00%     0.00%    504960 us
+  ecc-bits    28672     4.35%    95.65%     0.00%     0.00%    483623 us
+  regfile      1984    60.65%    39.35%     0.00%     0.00%      3297 us
+  pipeline      870    77.40%    22.60%     0.00%     0.00%      1275 us
+  csr           830    77.15%    22.85%     0.00%     0.00%      2477 us
+  pc             60    62.45%    37.55%     0.00%     0.00%         2 us
+  devices       160    34.10%    30.50%    35.40%     0.00%     54262 us
+  critical bits: loss 0 +/- 129, silent corruption 57 +/- 129 (of 163648)

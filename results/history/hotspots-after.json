@@ -1,0 +1,16 @@
+[
+{"symbol":"tcb","n":902,"live":1682.99,"lost":0.00,"deviated":14.93,"recovered":128.74},
+{"symbol":"current","n":20,"live":37.32,"lost":0.00,"deviated":0.00,"recovered":1.87},
+{"symbol":"tlm stack","n":6,"live":11.20,"lost":0.00,"deviated":0.00,"recovered":1.87},
+{"symbol":"alive","n":22,"live":41.05,"lost":0.00,"deviated":0.00,"recovered":0.00},
+{"symbol":"bad_records","n":21,"live":39.18,"lost":0.00,"deviated":39.18,"recovered":0.00},
+{"symbol":"count","n":12,"live":22.39,"lost":0.00,"deviated":22.39,"recovered":0.00},
+{"symbol":"est","n":128,"live":238.83,"lost":0.00,"deviated":222.04,"recovered":0.00},
+{"symbol":"gnc stack","n":4,"live":7.46,"lost":0.00,"deviated":3.73,"recovered":0.00},
+{"symbol":"kernel stack","n":1,"live":1.87,"lost":0.00,"deviated":0.00,"recovered":0.00},
+{"symbol":"nav stack","n":2,"live":3.73,"lost":0.00,"deviated":0.00,"recovered":0.00},
+{"symbol":"nav_box","n":18,"live":33.59,"lost":0.00,"deviated":5.60,"recovered":0.00},
+{"symbol":"recorder","n":6735,"live":12566.45,"lost":0.00,"deviated":12503.01,"recovered":0.00},
+{"symbol":"rejects","n":117,"live":218.30,"lost":0.00,"deviated":218.30,"recovered":0.00},
+{"symbol":"torque_state","n":12,"live":22.39,"lost":0.00,"deviated":9.33,"recovered":0.00}
+]

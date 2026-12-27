@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bitfall radiation lab</title>
+<meta name="claude:search" content="Bitfall, an interactive radiation lab for a simulated RISC-V flight computer. Two lunar landers fly the same mission while random bits flip in both computers; pick a protection scheme for each, strike memory bits by hand, rewind time and compare. Deep blue scene with white landers, a live memory map, a pipeline view and charts of measured fault-injection campaigns.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Thai:wght@400;600&display=swap">
+<style>/*{{style.css}}*/</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="#top">Bitfall</a>
+  <nav>
+    <a href="#inside" data-t="navInside">Inside the computer</a>
+    <a href="#results" data-t="navResults">Results</a>
+    <a href="#how" data-t="navHow">How it works</a>
+  </nav>
+  <button id="lang" class="quiet" lang="th">ไทย</button>
+</header>
+
+<main id="top">
+<section class="intro">
+  <h1 data-t="title">Flip one bit. Does the spacecraft survive?</h1>
+  <p data-t="lede">Both landers run the same flight software on a simulated RISC-V computer. Radiation flips the same random bits in both. The only difference is how each computer is protected.</p>
+</section>
+
+<section class="flight" aria-label="Flight simulation">
+  <div class="stage">
+    <canvas id="scene" role="img" aria-label="Two lunar landers descending side by side"></canvas>
+    <div class="side" data-side="0">
+      <label><span data-t="computer">Computer</span> <select id="profile0"></select></label>
+      <output class="verdict" id="verdict0"></output>
+      <ol class="log" id="log0" aria-live="off"></ol>
+      <p class="gauge" id="gauge0"><span></span><span></span><span></span></p>
+    </div>
+    <div class="side" data-side="1">
+      <label><span data-t="computer">Computer</span> <select id="profile1"></select></label>
+      <output class="verdict" id="verdict1"></output>
+      <ol class="log" id="log1" aria-live="off"></ol>
+      <p class="gauge" id="gauge1"><span></span><span></span><span></span></p>
+    </div>
+  </div>
+  <div class="controls">
+    <button id="play" class="main"></button>
+    <button id="strike" data-t="strike">Strike a random bit</button>
+    <button id="fresh" data-t="fresh">New run</button>
+    <label class="slide"><span id="rateLabel"></span><input id="rate" type="range" min="0" max="10" step="1"></label>
+    <label class="slide"><span id="timeLabel"></span><input id="time" type="range" min="0" max="100" step="0.25" value="0"></label>
+    <label class="pick"><span data-t="speed">Speed</span>
+      <select id="speed"><option value="0.05">0.05×</option><option value="0.25">0.25×</option><option value="1">1×</option><option value="1.5">1.5×</option><option value="4">4×</option><option value="10">10×</option></select></label>
+  </div>
+  <p class="note" id="opening" data-t="opening">This opening run was chosen because the left computer fails in it. Press New run for an unselected one.</p>
+</section>
+
+<section id="inside">
+  <h2 data-t="insideTitle">Every bit of the computer, live</h2>
+  <p data-t="insideText">Each dot below is one bit of working memory. Click any bit to flip it in both computers at once, then watch whether anyone notices.</p>
+  <div class="tabs" role="group" aria-label="Which computer to look at">
+    <button id="look0" aria-pressed="true"></button><button id="look1" aria-pressed="false"></button>
+  </div>
+  <div class="chip">
+    <figure class="memory">
+      <div class="map"><canvas id="memory" width="512" height="256" tabindex="0" aria-label="Memory map, 131,072 bits. Click a bit to flip it."></canvas><div id="regions"></div></div>
+      <figcaption id="probe"></figcaption>
+    </figure>
+    <figure class="registers">
+      <canvas id="registers" tabindex="0" aria-label="Register file, 32 registers of 32 bits. Click a bit to flip it."></canvas>
+      <figcaption data-t="regCaption">Registers. The lower half mirrors the upper half when shadow registers are on.</figcaption>
+    </figure>
+  </div>
+  <div class="pipe" id="pipe"></div>
+  <div class="controls"><button id="cycle" data-t="stepCycle">Pause and step one clock cycle</button><span id="cpu" class="note"></span></div>
+</section>
+
+<section id="results">
+  <h2 data-t="resultsTitle">What the measurements say</h2>
+  <p data-t="resultsText">The browser shows single flights. These charts come from the native tool, which flew tens of thousands of simulated missions and counted. Whiskers and bands are 95% confidence intervals.</p>
+  <figure class="chart wide">
+    <h3 data-t="stormTitle">Without protection, survival collapses as radiation rises</h3>
+    <div id="storm" class="plot"></div>
+    <figcaption data-t="stormCaption"></figcaption>
+  </figure>
+  <div class="two">
+    <figure class="chart">
+      <h3 data-t="hotTitle">The tool found the flight software's weakest bits</h3>
+      <div id="hot" class="plot"></div>
+      <figcaption data-t="hotCaption"></figcaption>
+    </figure>
+    <figure class="chart">
+      <h3 data-t="costTitle">Crashing is easy to prevent. Being quietly wrong is not.</h3>
+      <div class="scroll"><table id="cost"></table></div>
+      <figcaption data-t="costCaption"></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="how">
+  <h2 data-t="howTitle">How it works</h2>
+  <div class="how" id="howList"></div>
+  <p class="note" data-t="limits"></p>
+</section>
+</main>
+<footer><p data-t="footer"></p><p id="stamp"></p></footer>
+<div id="tip" role="status" hidden></div>
+
+<script>/*{{data}}*/</script>
+<script>/*{{text.js}}*/</script>
+<script>/*{{sim.js}}*/</script>
+<script>/*{{app.js}}*/</script>
+</body>
+</html>

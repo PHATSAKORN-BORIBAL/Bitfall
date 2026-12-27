@@ -1,0 +1,2 @@
+ecc        flux 10000.00  upsets/mission  38771.2  landed  83.0%  [80.2, 85.4]
+hardened   flux 10000.00  upsets/mission  38614.7  landed  76.0%  [72.9, 78.8]

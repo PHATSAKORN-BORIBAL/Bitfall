@@ -1,0 +1,10 @@
+simulator, single thread, best of 5 full missions
+  bare        60.1 M cycles/s,  78.5 ms per 24.8 s mission (316x real time)
+  hardened    57.3 M cycles/s, 167.3 ms per 24.8 s mission (148x real time)
+  lockstep    29.9 M cycles/s, 173.4 ms per 24.8 s mission (143x real time)
+campaign engine, 'watchdog', same 70 uniform faults per target, one thread
+  from reset to touchdown            1981.9 M cycles simulated   33.14 s  (1.0x less work)
+  + fork from snapshot               1015.8 M cycles simulated   17.22 s  (2.0x less work)
+  + stop when state is identical      558.3 M cycles simulated    9.83 s  (3.6x less work)
+  + ignore provably dead state        304.8 M cycles simulated    5.46 s  (6.5x less work)
+  + def/use pruning of SRAM           299.4 M cycles simulated    5.40 s  (6.6x less work)

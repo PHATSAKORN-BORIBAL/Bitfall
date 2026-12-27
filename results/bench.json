@@ -1,0 +1,18 @@
+{
+  "bare_mcycles_per_s":60.1013,
+  "bare_mission_ms":78.4895,
+  "hardened_mcycles_per_s":57.2685,
+  "hardened_mission_ms":167.348,
+  "lockstep_mcycles_per_s":29.8632,
+  "lockstep_mission_ms":173.356,
+  "engine_naive_mcycles":1981.92,
+  "engine_naive_s":33.1395,
+  "engine_fork_mcycles":1015.84,
+  "engine_fork_s":17.2216,
+  "engine_converge_mcycles":558.287,
+  "engine_converge_s":9.82712,
+  "engine_liveness_mcycles":304.843,
+  "engine_liveness_s":5.45866,
+  "engine_prune_mcycles":299.373,
+  "engine_prune_s":5.40025
+}
